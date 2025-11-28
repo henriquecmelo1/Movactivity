@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { createClient } from '@supabase/supabase-js';
-import { projectId, publicAnonKey } from './utils/supabase/info.tsx';
+import supabase from './supabase/supabase';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom';
 import Login from './components/Login';
 import Signup from './components/Signup';
@@ -16,8 +15,6 @@ import { AppProvider } from './components/AppContext';
 export default function App() {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-
-  const supabase = createClient(`https://${projectId}.supabase.co`, publicAnonKey);
 
   useEffect(() => {
     // Check for existing session

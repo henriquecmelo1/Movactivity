@@ -78,7 +78,6 @@ export default function ActivitiesPage() {
               value={points}
               onChange={(e) => setPoints(e.target.value)}
               placeholder="Pontos"
-              min="1"
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
               required
             />
@@ -146,7 +145,6 @@ export default function ActivitiesPage() {
                           type="number"
                           value={editingPoints}
                           onChange={(e) => setEditingPoints(e.target.value)}
-                          min="1"
                           className="w-24 px-3 py-1 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-slate-900"
                         />
                       ) : (

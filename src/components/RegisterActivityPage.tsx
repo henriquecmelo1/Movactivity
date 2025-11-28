@@ -220,9 +220,9 @@ export default function RegisterActivityPage() {
                   className="flex items-center justify-between px-4 py-3 bg-slate-50 rounded-lg"
                 >
                   <div>
-                    <p className="text-slate-900">{record.activityName}</p>
+                    <p className="text-slate-900">{record.activity}</p>
                     <p className="text-slate-500">
-                      {new Date(record.date).toLocaleDateString('pt-BR', {
+                      {new Date(record.created_at).toLocaleDateString('pt-BR', {
                         day: '2-digit',
                         month: '2-digit',
                         year: 'numeric',

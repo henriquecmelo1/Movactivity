@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
 import { UserPlus } from 'lucide-react';
-import { createClient } from '@supabase/supabase-js';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
+import supabase from '../supabase/supabase';
 
 type SignupProps = {
   onLogin: (accessToken: string) => void;
 };
-
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY || '';
 
 export default function Signup({ onLogin }: SignupProps) {
   const navigate = useNavigate();
@@ -21,7 +18,7 @@ export default function Signup({ onLogin }: SignupProps) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  // using shared supabase client from src/supabase/supabase.ts
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
