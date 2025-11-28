@@ -1,11 +1,9 @@
+import React from 'react';
 import { Users, ListChecks, Activity, PlusCircle } from 'lucide-react';
 import { useApp } from './AppContext';
+import { Link } from 'react-router-dom';
 
-type DashboardProps = {
-  onNavigate: (page: string) => void;
-};
-
-export default function Dashboard({ onNavigate }: DashboardProps) {
+export default function Dashboard() {
   const { people, activities, records } = useApp();
 
   const stats = [
@@ -30,25 +28,23 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
   ];
 
   const quickActions = [
-    {
-      label: 'Cadastrar Pessoa',
-      page: 'people',
-      icon: Users,
-      color: 'bg-blue-600 hover:bg-blue-700',
-    },
-    {
-      label: 'Cadastrar Atividade',
-      page: 'activities',
-      icon: ListChecks,
-      color: 'bg-green-600 hover:bg-green-700',
-    },
-    {
-      label: 'Registrar Atividade',
-      page: 'register',
-      icon: PlusCircle,
-      color: 'bg-purple-600 hover:bg-purple-700',
-    },
+    { label: 'Cadastrar Pessoa', page: 'people', icon: Users, color: 'bg-blue-600 hover:bg-blue-700' },
+    { label: 'Cadastrar Atividade', page: 'activities', icon: ListChecks, color: 'bg-green-600 hover:bg-green-700' },
+    { label: 'Registrar Atividade', page: 'register', icon: PlusCircle, color: 'bg-purple-600 hover:bg-purple-700' },
   ];
+
+  const pageToPath = (pg: string) => {
+    switch (pg) {
+      case 'people': return '/people';
+      case 'activities': return '/activities';
+      case 'register': return '/register';
+      case 'records': return '/records';
+      case 'ranking': return '/ranking';
+      default: return '/';
+    }
+  };
+
+
 
   return (
     <div className="max-w-7xl mx-auto">
@@ -83,15 +79,16 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {quickActions.map((action) => {
             const Icon = action.icon;
+            const path = pageToPath(action.page);
             return (
-              <button
+              <Link
                 key={action.page}
-                onClick={() => onNavigate(action.page)}
+                to={path}
                 className={`${action.color} text-white p-6 rounded-lg transition-colors flex items-center gap-3 justify-center`}
               >
                 <Icon className="w-5 h-5" />
                 <span>{action.label}</span>
-              </button>
+              </Link>
             );
           })}
         </div>

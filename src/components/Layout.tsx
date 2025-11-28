@@ -1,29 +1,25 @@
 import { ReactNode, useState } from 'react';
 import { Home, Users, ListChecks, PlusCircle, Trophy, Menu, X, FileText, LogOut } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 
 type LayoutProps = {
   children: ReactNode;
-  currentPage: string;
-  onNavigate: (page: string) => void;
   onLogout: () => void;
 };
 
-export default function Layout({ children, currentPage, onNavigate, onLogout }: LayoutProps) {
+export default function Layout({ children, onLogout }: LayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: Home },
-    { id: 'people', label: 'Cadastro de Pessoas', icon: Users },
-    { id: 'activities', label: 'Cadastro de Atividades', icon: ListChecks },
-    { id: 'register', label: 'Registrar Atividade', icon: PlusCircle },
-    { id: 'records', label: 'Registros', icon: FileText },
-    { id: 'ranking', label: 'Ranking', icon: Trophy },
+    { id: 'dashboard', path: '/', label: 'Dashboard', icon: Home },
+    { id: 'people', path: '/people', label: 'Cadastro de Pessoas', icon: Users },
+    { id: 'activities', path: '/activities', label: 'Cadastro de Atividades', icon: ListChecks },
+    { id: 'register', path: '/register', label: 'Registrar Atividade', icon: PlusCircle },
+    { id: 'records', path: '/records', label: 'Registros', icon: FileText },
+    { id: 'ranking', path: '/ranking', label: 'Ranking', icon: Trophy },
   ];
 
-  const handleNavigate = (page: string) => {
-    onNavigate(page);
-    setSidebarOpen(false);
-  };
+  const handleNavigate = () => setSidebarOpen(false);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -51,20 +47,21 @@ export default function Layout({ children, currentPage, onNavigate, onLogout }: 
         <nav className="p-4">
           <ul className="space-y-1">
             {menuItems.map((item) => {
-              const Icon = item.icon;
+              const Icon = item.icon as any;
               return (
                 <li key={item.id}>
-                  <button
-                    onClick={() => handleNavigate(item.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                      currentPage === item.id
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-700 hover:bg-slate-100'
-                    }`}
+                  <NavLink
+                    to={item.path}
+                    onClick={handleNavigate}
+                    className={({ isActive }) =>
+                      `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                        isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+                      }`
+                    }
                   >
                     <Icon className="w-5 h-5" />
                     <span>{item.label}</span>
-                  </button>
+                  </NavLink>
                 </li>
               );
             })}

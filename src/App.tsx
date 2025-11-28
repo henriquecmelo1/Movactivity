@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { projectId, publicAnonKey } from './utils/supabase/info.tsx';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom';
 import Login from './components/Login';
+import Signup from './components/Signup';
 import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
 import PeoplePage from './components/PeoplePage';
@@ -13,13 +15,9 @@ import { AppProvider } from './components/AppContext';
 
 export default function App() {
   const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState('dashboard');
   const [loading, setLoading] = useState(true);
 
-  const supabase = createClient(
-    `https://${projectId}.supabase.co`,
-    publicAnonKey
-  );
+  const supabase = createClient(`https://${projectId}.supabase.co`, publicAnonKey);
 
   useEffect(() => {
     // Check for existing session
@@ -49,7 +47,6 @@ export default function App() {
   const handleLogout = async () => {
     await supabase.auth.signOut();
     setAccessToken(null);
-    setCurrentPage('dashboard');
   };
 
   if (loading) {
@@ -60,34 +57,39 @@ export default function App() {
     );
   }
 
-  if (!accessToken) {
-    return <Login onLogin={handleLogin} />;
-  }
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'dashboard':
-        return <Dashboard onNavigate={setCurrentPage} />;
-      case 'people':
-        return <PeoplePage />;
-      case 'activities':
-        return <ActivitiesPage />;
-      case 'register':
-        return <RegisterActivityPage />;
-      case 'records':
-        return <RecordsPage />;
-      case 'ranking':
-        return <RankingPage />;
-      default:
-        return <Dashboard onNavigate={setCurrentPage} />;
+  // Protected layout for authenticated routes
+  const ProtectedLayout = ({ onLogout }: { onLogout: () => void }) => {
+    const location = useLocation();
+    if (!accessToken) {
+      return <Navigate to="/login" state={{ from: location }} replace />;
     }
+    return (
+      <Layout onLogout={onLogout}>
+        <Outlet />
+      </Layout>
+    );
   };
 
   return (
-    <AppProvider accessToken={accessToken}>
-      <Layout currentPage={currentPage} onNavigate={setCurrentPage} onLogout={handleLogout}>
-        {renderPage()}
-      </Layout>
-    </AppProvider>
+    <BrowserRouter>
+      <AppProvider accessToken={accessToken}>
+        <Routes>
+          <Route path="/login" element={<Login onLogin={handleLogin} />} />
+          <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
+
+          <Route path="/" element={<ProtectedLayout onLogout={handleLogout} />}>
+            <Route index element={<Dashboard />} />
+            <Route path="people" element={<PeoplePage />} />
+            <Route path="activities" element={<ActivitiesPage />} />
+            <Route path="register" element={<RegisterActivityPage />} />
+            <Route path="records" element={<RecordsPage />} />
+            <Route path="ranking" element={<RankingPage />} />
+          </Route>
+
+          {/* fallback - redirect to dashboard or login based on auth */}
+          <Route path="*" element={accessToken ? <Navigate to="/" /> : <Navigate to="/login" />} />
+        </Routes>
+      </AppProvider>
+    </BrowserRouter>
   );
 }
