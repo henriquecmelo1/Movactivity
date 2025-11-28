@@ -15,11 +15,11 @@ export default function RecordsPage() {
         return {
           ...record,
           personName: person?.name || 'Pessoa removida',
-          activityName: activity?.name || 'Atividade removida',
+          activityName: activity?.activity || 'Atividade removida',
           points: activity?.points || 0,
         };
       })
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
   }, [records, people, activities]);
 
   const filteredRecords = recordsWithDetails.filter(record =>
@@ -34,6 +34,7 @@ export default function RecordsPage() {
   };
 
   const formatDateTime = (dateString: string) => {
+    console.log(dateString)
     const date = new Date(dateString);
     return date.toLocaleDateString('pt-BR', {
       day: '2-digit',
@@ -91,7 +92,7 @@ export default function RecordsPage() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2 text-slate-700">
                         <Calendar className="w-4 h-4 text-slate-400" />
-                        {formatDateTime(record.date)}
+                        {formatDateTime(record.created_at)}
                       </div>
                     </td>
                     <td className="px-6 py-4">

@@ -40,9 +40,9 @@ export default function Layout({ children, onLogout }: LayoutProps) {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:translate-x-0`}
       >
-        <div className="p-6 border-b border-slate-200">
+        <NavLink to="/" onClick={handleNavigate} className="block p-6 border-b border-slate-200">
           <h2 className="text-slate-900">Admin Panel</h2>
-        </div>
+        </NavLink>
 
         <nav className="p-4">
           <ul className="space-y-1">

@@ -1,23 +1,10 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { projectId, publicAnonKey } from '../utils/supabase/info.tsx';
-
-export type Person = {
-  id: string;
-  name: string;
-};
-
-export type Activity = {
-  id: string;
-  name: string;
-  points: number;
-};
-
-export type ActivityRecord = {
-  id: string;
-  personId: string;
-  activityId: string;
-  date: string;
-};
+import type { Person } from '../models/person';
+import type { Activity } from '../models/activity';
+import type { ActivityRecord } from '../models/record';
+import { createPeopleService } from '../services/peopleService';
+import { createActivitiesService } from '../services/activitiesService';
+import { createRecordsService } from '../services/recordsService';
 
 type AppContextType = {
   people: Person[];
@@ -48,39 +35,23 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
   const [records, setRecords] = useState<ActivityRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const apiCall = async (endpoint: string, options: RequestInit = {}) => {
-    const response = await fetch(
-      `https://${projectId}.supabase.co/functions/v1/make-server-99eb3aff${endpoint}`,
-      {
-        ...options,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`,
-          ...options.headers,
-        },
-      }
-    );
-
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.error || 'Erro na requisição');
-    }
-
-    return response.json();
-  };
+  // Using client-side Supabase services directly
+  const peopleService = createPeopleService();
+  const activitiesService = createActivitiesService();
+  const recordsService = createRecordsService();
 
   const loadData = async () => {
     try {
       setLoading(true);
       const [peopleData, activitiesData, recordsData] = await Promise.all([
-        apiCall('/people'),
-        apiCall('/activities'),
-        apiCall('/records'),
+        peopleService.list(),
+        activitiesService.list(),
+        recordsService.list(),
       ]);
 
-      setPeople(peopleData.people || []);
-      setActivities(activitiesData.activities || []);
-      setRecords(recordsData.records || []);
+      setPeople(peopleData || []);
+      setActivities(activitiesData || []);
+      setRecords(recordsData || []);
     } catch (error) {
       console.error('Erro ao carregar dados:', error);
     } finally {
@@ -94,11 +65,8 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const addPerson = async (name: string) => {
     try {
-      const data = await apiCall('/people', {
-        method: 'POST',
-        body: JSON.stringify({ name }),
-      });
-      setPeople([...people, data.person]);
+      const person = await peopleService.create(name);
+      setPeople([...people, person]);
     } catch (error) {
       console.error('Erro ao adicionar pessoa:', error);
       throw error;
@@ -107,11 +75,8 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const updatePerson = async (id: string, name: string) => {
     try {
-      const data = await apiCall(`/people/${id}`, {
-        method: 'PUT',
-        body: JSON.stringify({ name }),
-      });
-      setPeople(people.map(p => p.id === id ? data.person : p));
+      const person = await peopleService.update(id, name);
+      setPeople(people.map((p: Person) => (p.id === id ? person : p)));
     } catch (error) {
       console.error('Erro ao atualizar pessoa:', error);
       throw error;
@@ -120,9 +85,9 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const deletePerson = async (id: string) => {
     try {
-      await apiCall(`/people/${id}`, { method: 'DELETE' });
-      setPeople(people.filter(p => p.id !== id));
-      setRecords(records.filter(r => r.personId !== id));
+      await peopleService.remove(id);
+      setPeople(people.filter((p: Person) => p.id !== id));
+      setRecords(records.filter((r: ActivityRecord) => r.personId !== id));
     } catch (error) {
       console.error('Erro ao excluir pessoa:', error);
       throw error;
@@ -131,11 +96,8 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const addActivity = async (name: string, points: number) => {
     try {
-      const data = await apiCall('/activities', {
-        method: 'POST',
-        body: JSON.stringify({ name, points }),
-      });
-      setActivities([...activities, data.activity]);
+      const activity = await activitiesService.create(name, points);
+      setActivities([...activities, activity]);
     } catch (error) {
       console.error('Erro ao adicionar atividade:', error);
       throw error;
@@ -144,11 +106,8 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const updateActivity = async (id: string, name: string, points: number) => {
     try {
-      const data = await apiCall(`/activities/${id}`, {
-        method: 'PUT',
-        body: JSON.stringify({ name, points }),
-      });
-      setActivities(activities.map(a => a.id === id ? data.activity : a));
+      const activity = await activitiesService.update(id, name, points);
+      setActivities(activities.map((a: Activity) => (a.id === id ? activity : a)));
     } catch (error) {
       console.error('Erro ao atualizar atividade:', error);
       throw error;
@@ -157,9 +116,9 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const deleteActivity = async (id: string) => {
     try {
-      await apiCall(`/activities/${id}`, { method: 'DELETE' });
-      setActivities(activities.filter(a => a.id !== id));
-      setRecords(records.filter(r => r.activityId !== id));
+      await activitiesService.remove(id);
+      setActivities(activities.filter((a: Activity) => a.id !== id));
+      setRecords(records.filter((r: ActivityRecord) => r.activityId !== id));
     } catch (error) {
       console.error('Erro ao excluir atividade:', error);
       throw error;
@@ -168,11 +127,8 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const addRecord = async (personId: string, activityId: string) => {
     try {
-      const data = await apiCall('/records', {
-        method: 'POST',
-        body: JSON.stringify({ personId, activityId }),
-      });
-      setRecords([...records, data.record]);
+      const record = await recordsService.create(personId, activityId);
+      setRecords([...records, record]);
     } catch (error) {
       console.error('Erro ao adicionar registro:', error);
       throw error;
@@ -181,8 +137,8 @@ export function AppProvider({ children, accessToken }: AppProviderProps) {
 
   const deleteRecord = async (id: string) => {
     try {
-      await apiCall(`/records/${id}`, { method: 'DELETE' });
-      setRecords(records.filter(r => r.id !== id));
+      await recordsService.remove(id);
+      setRecords(records.filter((r: ActivityRecord) => r.id !== id));
     } catch (error) {
       console.error('Erro ao excluir registro:', error);
       throw error;

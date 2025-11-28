@@ -1,47 +1,48 @@
 import { useState } from 'react';
 import { Search, Edit2, Trash2, Plus } from 'lucide-react';
 import { useApp } from './AppContext';
+import { Activity } from '../models';
 
 export default function ActivitiesPage() {
   const { activities, addActivity, updateActivity, deleteActivity } = useApp();
   const [search, setSearch] = useState('');
-  const [name, setName] = useState('');
+  const [activity, setActivity] = useState('');
   const [points, setPoints] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editingName, setEditingName] = useState('');
+  const [editingActivity, setEditingActivity] = useState('');
   const [editingPoints, setEditingPoints] = useState('');
 
-  const filteredActivities = activities.filter(activity =>
-    activity.name.toLowerCase().includes(search.toLowerCase())
+  const filteredActivities = activities.filter((activity: Activity) =>
+    activity.activity.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim() && points) {
-      addActivity(name.trim(), parseInt(points));
-      setName('');
+    if (activity.trim() && points) {
+      addActivity(activity.trim(), parseInt(points));
+      setActivity('');
       setPoints('');
     }
   };
 
-  const handleEdit = (id: string, currentName: string, currentPoints: number) => {
+  const handleEdit = (id: string, currentActivity: string, currentPoints: number) => {
     setEditingId(id);
-    setEditingName(currentName);
+    setEditingActivity(currentActivity);
     setEditingPoints(currentPoints.toString());
   };
 
   const handleSaveEdit = (id: string) => {
-    if (editingName.trim() && editingPoints) {
-      updateActivity(id, editingName.trim(), parseInt(editingPoints));
+    if (editingActivity.trim() && editingPoints) {
+      updateActivity(id, editingActivity.trim(), parseInt(editingPoints));
       setEditingId(null);
-      setEditingName('');
+      setEditingActivity('');
       setEditingPoints('');
     }
   };
 
   const handleCancelEdit = () => {
     setEditingId(null);
-    setEditingName('');
+    setEditingActivity('');
     setEditingPoints('');
   };
 
@@ -64,8 +65,8 @@ export default function ActivitiesPage() {
           <div className="flex-1">
             <input
               type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={activity}
+              onChange={(e) => setActivity(e.target.value)}
               placeholder="Nome da atividade"
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
               required
@@ -130,13 +131,13 @@ export default function ActivitiesPage() {
                       {editingId === activity.id ? (
                         <input
                           type="text"
-                          value={editingName}
-                          onChange={(e) => setEditingName(e.target.value)}
+                          value={editingActivity}
+                          onChange={(e) => setEditingActivity(e.target.value)}
                           className="px-3 py-1 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-slate-900"
                           autoFocus
                         />
                       ) : (
-                        <span className="text-slate-900">{activity.name}</span>
+                        <span className="text-slate-900">{activity.activity}</span>
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -172,14 +173,14 @@ export default function ActivitiesPage() {
                         ) : (
                           <>
                             <button
-                              onClick={() => handleEdit(activity.id, activity.name, activity.points)}
+                              onClick={() => handleEdit(activity.id, activity.activity, activity.points)}
                               className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors"
                               title="Editar"
                             >
                               <Edit2 className="w-4 h-4" />
                             </button>
                             <button
-                              onClick={() => handleDelete(activity.id, activity.name)}
+                              onClick={() => handleDelete(activity.id, activity.activity)}
                               className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
                               title="Excluir"
                             >

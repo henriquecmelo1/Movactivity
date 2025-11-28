@@ -1,31 +1,68 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Plus, X, CheckCircle } from 'lucide-react';
-import { useApp } from './AppContext';
+import { createPeopleService } from '../services/peopleService';
+import { createActivitiesService } from '../services/activitiesService';
+import { createRecordsService } from '../services/recordsService';
+import type { Person } from '../models/person';
+import type { Activity } from '../models/activity';
+import type { ActivityRecord } from '../models/record';
 
 export default function RegisterActivityPage() {
-  const { people, activities, records, addRecord } = useApp();
+  const peopleService = createPeopleService();
+  const activitiesService = createActivitiesService();
+  const recordsService = createRecordsService();
+
+  const [people, setPeople] = useState<Person[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [records, setRecords] = useState<ActivityRecord[]>([]);
+
   const [personSearch, setPersonSearch] = useState('');
-  const [selectedPerson, setSelectedPerson] = useState<{ id: string; name: string } | null>(null);
+  const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
   const [selectedActivity, setSelectedActivity] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const filteredPeople = people.filter(person =>
+  useEffect(() => {
+    const load = async () => {
+      setLoading(true);
+      try {
+        const [p, a, r] = await Promise.all([
+          peopleService.list(),
+          activitiesService.list(),
+          recordsService.list(),
+        ]);
+        setPeople(p || []);
+        setActivities(a || []);
+        setRecords(r || []);
+      } catch (err) {
+        console.error('Erro ao carregar dados:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, []);
+
+  const filteredPeople = people.filter((person: Person) =>
     person.name.toLowerCase().includes(personSearch.toLowerCase())
   );
 
-  const handleSelectPerson = (person: { id: string; name: string }) => {
+  const handleSelectPerson = (person: Person) => {
     setSelectedPerson(person);
     setPersonSearch('');
   };
 
-  const handleAddActivity = () => {
-    if (selectedPerson && selectedActivity) {
-      addRecord(selectedPerson.id, selectedActivity);
+  const handleAddActivity = async () => {
+    if (!selectedPerson || !selectedActivity) return;
+    try {
+      const record = await recordsService.create(selectedPerson.id, selectedActivity);
+      setRecords((cur) => [...cur, record]);
       setSelectedActivity('');
-      
-      // Show success message
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 2000);
+    } catch (err) {
+      console.error('Erro ao registrar atividade:', err);
+      alert('Erro ao registrar atividade');
     }
   };
 
@@ -36,14 +73,14 @@ export default function RegisterActivityPage() {
 
   const getPersonRecords = () => {
     if (!selectedPerson) return [];
-    
+
     return records
-      .filter(r => r.personId === selectedPerson.id)
-      .map(record => {
-        const activity = activities.find(a => a.id === record.activityId);
+      .filter((r: ActivityRecord) => r.personId === selectedPerson.id)
+      .map((record: ActivityRecord) => {
+        const activity = activities.find((a: Activity) => a.id === record.activityId);
         return {
           ...record,
-          activityName: activity?.name || 'Atividade removida',
+          activity: activity?.activity || 'Atividade removida',
           points: activity?.points || 0,
         };
       })
@@ -132,7 +169,7 @@ export default function RegisterActivityPage() {
                     <option value="">Selecione uma atividade</option>
                     {activities.map(activity => (
                       <option key={activity.id} value={activity.id}>
-                        {activity.name} ({activity.points} pts)
+                        {activity.activity} ({activity.points} pts)
                       </option>
                     ))}
                   </select>

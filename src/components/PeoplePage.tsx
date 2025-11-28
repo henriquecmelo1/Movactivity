@@ -1,23 +1,47 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Edit2, Trash2, UserPlus } from 'lucide-react';
-import { useApp } from './AppContext';
+import { createPeopleService } from '../services/peopleService';
+import type { Person } from '../models/person';
 
 export default function PeoplePage() {
-  const { people, addPerson, updatePerson, deletePerson } = useApp();
+  const peopleService = createPeopleService();
+
+  const [people, setPeople] = useState<Person[]>([]);
   const [search, setSearch] = useState('');
   const [name, setName] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const filteredPeople = people.filter(person =>
-    person.name.toLowerCase().includes(search.toLowerCase())
+  useEffect(() => {
+    const load = async () => {
+      setLoading(true);
+      try {
+        const list = await peopleService.list();
+        setPeople(list);
+      } catch (err) {
+        console.error('Erro ao carregar pessoas:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, []);
+
+  const filteredPeople = people.filter((person: Person) =>
+    (person.name || '').toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim()) {
-      addPerson(name.trim());
+    if (!name.trim()) return;
+    try {
+      const person = await peopleService.create(name.trim());
+      setPeople((cur: Person[]) => [...cur, person]);
       setName('');
+    } catch (err) {
+      console.error('Erro ao adicionar pessoa:', err);
+      alert('Erro ao adicionar pessoa');
     }
   };
 
@@ -26,11 +50,16 @@ export default function PeoplePage() {
     setEditingName(currentName);
   };
 
-  const handleSaveEdit = (id: string) => {
-    if (editingName.trim()) {
-      updatePerson(id, editingName.trim());
+  const handleSaveEdit = async (id: string) => {
+    if (!editingName.trim()) return;
+    try {
+      const updated = await peopleService.update(id, editingName.trim());
+      setPeople((cur: Person[]) => cur.map((p: Person) => (p.id === id ? updated : p)));
       setEditingId(null);
       setEditingName('');
+    } catch (err) {
+      console.error('Erro ao atualizar pessoa:', err);
+      alert('Erro ao atualizar pessoa');
     }
   };
 
@@ -39,9 +68,14 @@ export default function PeoplePage() {
     setEditingName('');
   };
 
-  const handleDelete = (id: string, personName: string) => {
-    if (confirm(`Deseja realmente excluir "${personName}"?`)) {
-      deletePerson(id);
+  const handleDelete = async (id: string, personName: string) => {
+    if (!confirm(`Deseja realmente excluir "${personName}"?`)) return;
+    try {
+      await peopleService.remove(id);
+      setPeople((cur: Person[]) => cur.filter((p: Person) => p.id !== id));
+    } catch (err) {
+      console.error('Erro ao excluir pessoa:', err);
+      alert('Erro ao excluir pessoa');
     }
   };
 
