@@ -134,8 +134,9 @@ export default function RecordsPage() {
                       <span className="text-slate-900">{record.activityName}</span>
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <span className="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full">
-                        +{record.points} pts
+                      <span className=
+                      {`inline-block px-3 py-1 rounded-full ${record.points > 0? 'bg-green-100 text-green-700': record.points < 0? 'bg-red-50 text-red-700': 'bg-slate-100 text-slate-700'}`}>
+                        {record.points > 0 ? `+${record.points} pts` : `${record.points} pts`}
                       </span>
                     </td>
                     <td className="px-6 py-4">

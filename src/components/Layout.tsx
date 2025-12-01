@@ -13,8 +13,8 @@ export default function Layout({ children, onLogout }: LayoutProps) {
   const menuItems = [
     { id: 'dashboard', path: '/', label: 'Dashboard', icon: Home },
     { id: 'people', path: '/people', label: 'Cadastro de Pessoas', icon: Users },
-    { id: 'activities', path: '/activities', label: 'Cadastro de Atividades', icon: ListChecks },
-    { id: 'register', path: '/register', label: 'Registrar Atividade', icon: PlusCircle },
+    { id: 'activities', path: '/activities', label: 'Criar Novas Atividades', icon: PlusCircle },
+    { id: 'register', path: '/register', label: 'Registrar Atividade', icon: ListChecks },
     { id: 'records', path: '/records', label: 'Registros', icon: FileText },
     { id: 'ranking', path: '/ranking', label: 'Ranking', icon: Trophy },
   ];

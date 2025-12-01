@@ -231,8 +231,8 @@ export default function RegisterActivityPage() {
                       })}
                     </p>
                   </div>
-                  <div className="text-green-600">
-                    +{record.points} pts
+                  <div className={record.points >= 0 ? 'text-green-600' : 'text-red-600'}>
+                    {record.points >= 0 ? `+${record.points} pts` : `${record.points} pts`}
                   </div>
                 </div>
               ))}
