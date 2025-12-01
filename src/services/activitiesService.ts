@@ -10,13 +10,34 @@ export function createActivitiesService() {
     },
 
     create: async (activity: string, points: number): Promise<Activity> => {
-      const { data, error } = await supabase.from('Atividades').insert({ activity, points }).select().single();
+      // ensure the record is created with the current authenticated user's id
+      const { data: userData, error: userErr } = await supabase.auth.getUser();
+      if (userErr) throw new Error(userErr.message);
+      const userId = userData?.user?.id;
+      if (!userId) throw new Error('Not authenticated');
+
+      const { data, error } = await supabase
+        .from('Atividades')
+        .insert({ activity, points, user_id: userId })
+        .select()
+        .single();
       if (error) throw new Error(error.message);
       return data as Activity;
     },
 
     update: async (id: string, activity: string, points: number): Promise<Activity> => {
-      const { data, error } = await supabase.from('Atividades').update({ activity, points }).eq('id', id).select().single();
+      // include user_id to satisfy RLS 'with check (auth.uid() = user_id)' if present
+      const { data: userData, error: userErr } = await supabase.auth.getUser();
+      if (userErr) throw new Error(userErr.message);
+      const userId = userData?.user?.id;
+      if (!userId) throw new Error('Not authenticated');
+
+      const { data, error } = await supabase
+        .from('Atividades')
+        .update({ activity, points, user_id: userId })
+        .eq('id', id)
+        .select()
+        .single();
       if (error) throw new Error(error.message);
       return data as Activity;
     },
