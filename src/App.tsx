@@ -10,7 +10,7 @@ import ActivitiesPage from './components/ActivitiesPage';
 import RegisterActivityPage from './components/RegisterActivityPage';
 import RankingPage from './components/RankingPage';
 import RecordsPage from './components/RecordsPage';
-import { AppProvider } from './components/AppContext';
+// AppContext removed; pages fetch data directly from services
 
 export default function App() {
   const [accessToken, setAccessToken] = useState<string | null>(null);
@@ -69,24 +69,22 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <AppProvider accessToken={accessToken}>
-        <Routes>
-          <Route path="/login" element={<Login onLogin={handleLogin} />} />
-          <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
+      <Routes>
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
 
-          <Route path="/" element={<ProtectedLayout onLogout={handleLogout} />}>
-            <Route index element={<Dashboard />} />
-            <Route path="people" element={<PeoplePage />} />
-            <Route path="activities" element={<ActivitiesPage />} />
-            <Route path="register" element={<RegisterActivityPage />} />
-            <Route path="records" element={<RecordsPage />} />
-            <Route path="ranking" element={<RankingPage />} />
-          </Route>
+        <Route path="/" element={<ProtectedLayout onLogout={handleLogout} />}>
+          <Route index element={<Dashboard />} />
+          <Route path="people" element={<PeoplePage />} />
+          <Route path="activities" element={<ActivitiesPage />} />
+          <Route path="register" element={<RegisterActivityPage />} />
+          <Route path="records" element={<RecordsPage />} />
+          <Route path="ranking" element={<RankingPage />} />
+        </Route>
 
-          {/* fallback - redirect to dashboard or login based on auth */}
-          <Route path="*" element={accessToken ? <Navigate to="/" /> : <Navigate to="/login" />} />
-        </Routes>
-      </AppProvider>
+        {/* fallback - redirect to dashboard or login based on auth */}
+        <Route path="*" element={accessToken ? <Navigate to="/" /> : <Navigate to="/login" />} />
+      </Routes>
     </BrowserRouter>
   );
 }

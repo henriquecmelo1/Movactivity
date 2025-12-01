@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Edit2, Trash2, Plus } from 'lucide-react';
-import { useApp } from './AppContext';
 import { Activity } from '../models';
+import { createActivitiesService } from '../services/activitiesService';
 
 export default function ActivitiesPage() {
-  const { activities, addActivity, updateActivity, deleteActivity } = useApp();
+  const activitiesService = createActivitiesService();
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [search, setSearch] = useState('');
   const [activity, setActivity] = useState('');
   const [points, setPoints] = useState('');
@@ -12,16 +13,34 @@ export default function ActivitiesPage() {
   const [editingActivity, setEditingActivity] = useState('');
   const [editingPoints, setEditingPoints] = useState('');
 
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const list = await activitiesService.list();
+        setActivities(list || []);
+      } catch (err) {
+        console.error('Erro ao carregar atividades:', err);
+      }
+    };
+    load();
+  }, []);
+
   const filteredActivities = activities.filter((activity: Activity) =>
     activity.activity.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (activity.trim() && points) {
-      addActivity(activity.trim(), parseInt(points));
-      setActivity('');
-      setPoints('');
+      try {
+        const a = await activitiesService.create(activity.trim(), parseInt(points));
+        setActivities((cur) => [...cur, a]);
+        setActivity('');
+        setPoints('');
+      } catch (err) {
+        console.error('Erro ao adicionar atividade:', err);
+        alert('Erro ao adicionar atividade');
+      }
     }
   };
 
@@ -31,12 +50,18 @@ export default function ActivitiesPage() {
     setEditingPoints(currentPoints.toString());
   };
 
-  const handleSaveEdit = (id: string) => {
+  const handleSaveEdit = async (id: string) => {
     if (editingActivity.trim() && editingPoints) {
-      updateActivity(id, editingActivity.trim(), parseInt(editingPoints));
-      setEditingId(null);
-      setEditingActivity('');
-      setEditingPoints('');
+      try {
+        const updated = await activitiesService.update(id, editingActivity.trim(), parseInt(editingPoints));
+        setActivities((cur) => cur.map((a) => (a.id === id ? updated : a)));
+        setEditingId(null);
+        setEditingActivity('');
+        setEditingPoints('');
+      } catch (err) {
+        console.error('Erro ao atualizar atividade:', err);
+        alert('Erro ao atualizar atividade');
+      }
     }
   };
 
@@ -46,9 +71,15 @@ export default function ActivitiesPage() {
     setEditingPoints('');
   };
 
-  const handleDelete = (id: string, activityName: string) => {
+  const handleDelete = async (id: string, activityName: string) => {
     if (confirm(`Deseja realmente excluir "${activityName}"?`)) {
-      deleteActivity(id);
+      try {
+        await activitiesService.remove(id);
+        setActivities((cur) => cur.filter((a) => a.id !== id));
+      } catch (err) {
+        console.error('Erro ao excluir atividade:', err);
+        alert('Erro ao excluir atividade');
+      }
     }
   };
 

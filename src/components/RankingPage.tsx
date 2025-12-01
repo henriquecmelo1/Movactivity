@@ -1,10 +1,36 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Search, Trophy, Medal, Award } from 'lucide-react';
-import { useApp } from './AppContext';
+import { createPeopleService } from '../services/peopleService';
+import { createActivitiesService } from '../services/activitiesService';
+import { createRecordsService } from '../services/recordsService';
 
 export default function RankingPage() {
-  const { people, activities, records } = useApp();
+  const peopleService = createPeopleService();
+  const activitiesService = createActivitiesService();
+  const recordsService = createRecordsService();
+
+  const [people, setPeople] = useState<any[]>([]);
+  const [activities, setActivities] = useState<any[]>([]);
+  const [records, setRecords] = useState<any[]>([]);
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const [p, a, r] = await Promise.all([
+          peopleService.list(),
+          activitiesService.list(),
+          recordsService.list(),
+        ]);
+        setPeople(p || []);
+        setActivities(a || []);
+        setRecords(r || []);
+      } catch (err) {
+        console.error('Erro ao carregar ranking:', err);
+      }
+    };
+    load();
+  }, []);
 
   const ranking = useMemo(() => {
     const peopleWithPoints = people.map(person => {

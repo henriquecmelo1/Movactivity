@@ -1,10 +1,37 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Search, Calendar, Trash2 } from 'lucide-react';
-import { useApp } from './AppContext';
+// import { useApp } from './AppContext';
+import { createPeopleService } from './../services/peopleService'
+import { createActivitiesService } from './../services/activitiesService'
+import { createRecordsService } from './../services/recordsService'
+import { Person } from '../models';
 
 export default function RecordsPage() {
-  const { people, activities, records, deleteRecord } = useApp();
+  // const { people, activities, records, deleteRecord } = useApp();
+  const peopleService = createPeopleService();
+  const activitiesService = createActivitiesService();
+  const recordsService = createRecordsService();
   const [search, setSearch] = useState('');
+
+  const [people, setPeople] = useState<Person[]>([]);
+  const [activities, setActivities] = useState<any[]>([]);
+  const [records, setRecords] = useState<any[]>([]);
+
+  function loadData() {
+    Promise.all([
+      peopleService.list(),
+      activitiesService.list(),
+      recordsService.list(),
+    ]).then(([peopleData, activitiesData, recordsData]) => {
+      setPeople(peopleData);
+      setActivities(activitiesData);
+      setRecords(recordsData);
+    });
+  }
+
+  useEffect(() => {
+    loadData();
+  }, []);
 
   const recordsWithDetails = useMemo(() => {
     return records
@@ -29,7 +56,12 @@ export default function RecordsPage() {
 
   const handleDelete = (id: string, personName: string, activityName: string) => {
     if (confirm(`Deseja realmente excluir o registro de "${activityName}" para "${personName}"?`)) {
-      deleteRecord(id);
+      recordsService.remove(id).then(() => {
+        setRecords((cur) => cur.filter((r) => r.id !== id));
+      }).catch((err) => {
+        console.error('Erro ao excluir registro:', err);
+        alert('Erro ao excluir registro');
+      });
     }
   };
 

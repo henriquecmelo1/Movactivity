@@ -1,27 +1,54 @@
 import React from 'react';
 import { Users, ListChecks, Activity, PlusCircle } from 'lucide-react';
-import { useApp } from './AppContext';
 import { Link } from 'react-router-dom';
+import { createPeopleService } from '../services/peopleService';
+import { createActivitiesService } from '../services/activitiesService';
+import { createRecordsService } from '../services/recordsService';
+import { useState, useEffect } from 'react';
 
 export default function Dashboard() {
-  const { people, activities, records } = useApp();
+  const peopleService = createPeopleService();
+  const activitiesService = createActivitiesService();
+  const recordsService = createRecordsService();
+
+  const [peopleCount, setPeopleCount] = useState(0);
+  const [activitiesCount, setActivitiesCount] = useState(0);
+  const [recordsCount, setRecordsCount] = useState(0);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const [p, a, r] = await Promise.all([
+          peopleService.list(),
+          activitiesService.list(),
+          recordsService.list(),
+        ]);
+        setPeopleCount(p.length);
+        setActivitiesCount(a.length);
+        setRecordsCount(r.length);
+      } catch (err) {
+        console.error('Erro ao carregar dashboard:', err);
+      }
+    };
+    load();
+  }, []);
 
   const stats = [
     {
       label: 'Pessoas Cadastradas',
-      value: people.length,
+      value: peopleCount,
       icon: Users,
       color: 'bg-blue-500',
     },
     {
       label: 'Atividades Cadastradas',
-      value: activities.length,
+      value: activitiesCount,
       icon: ListChecks,
       color: 'bg-green-500',
     },
     {
       label: 'Registros Realizados',
-      value: records.length,
+      value: recordsCount,
       icon: Activity,
       color: 'bg-purple-500',
     },
