@@ -36,12 +36,14 @@ export default function Layout({ children, onLogout }: LayoutProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-50 transition-transform duration-300 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0`}
+        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-50 transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          } lg:translate-x-0`}
       >
         <NavLink to="/" onClick={handleNavigate} className="block p-6 border-b border-slate-200">
-          <h2 className="text-slate-900">Admin Panel</h2>
+          <div className="flex items-center gap-3">
+            <img src="src/images/mov.jpg" alt="Mov Activity Logo" style={{ width: '40px', height: 'auto' }} />
+            <h2 className="text-slate-900">Mov Activity</h2>
+          </div>
         </NavLink>
 
         <nav className="p-4">
@@ -54,8 +56,7 @@ export default function Layout({ children, onLogout }: LayoutProps) {
                     to={item.path}
                     onClick={handleNavigate}
                     className={({ isActive }) =>
-                      `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                        isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+                      `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
                       }`
                     }
                   >
