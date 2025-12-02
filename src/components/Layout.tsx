@@ -41,7 +41,7 @@ export default function Layout({ children, onLogout }: LayoutProps) {
       >
         <NavLink to="/" onClick={handleNavigate} className="block p-6 border-b border-slate-200">
           <div className="flex items-center gap-3">
-            <img src="src/images/mov.jpg" alt="Mov Activity Logo" style={{ width: '40px', height: 'auto' }} />
+            <img src="/mov.jpg" alt="Mov Activity Logo" style={{ width: '40px', height: 'auto' }} />
             <h2 className="text-slate-900">Mov Activity</h2>
           </div>
         </NavLink>
