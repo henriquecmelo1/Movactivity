@@ -55,37 +55,44 @@ export default function RankingPage() {
   );
 
   const getRankIcon = (position: number) => {
-    if (position === 1) return <Trophy className="w-6 h-6 text-yellow-500" />;
-    if (position === 2) return <Medal className="w-6 h-6 text-slate-400" />;
+    if (position === 1) return <Trophy className="w-6 h-6 text-brYellow" />;
+    if (position === 2) return <Medal className="w-6 h-6 text-gray-400" />;
     if (position === 3) return <Award className="w-6 h-6 text-amber-600" />;
     return null;
   };
 
   const getRankBadge = (position: number) => {
-    if (position === 1) return 'bg-yellow-100 text-yellow-700';
-    if (position === 2) return 'bg-slate-100 text-slate-700';
+    if (position === 1) return 'bg-brYellow/20 text-brYellowDark';
+    if (position === 2) return 'bg-gray-100 text-gray-700';
     if (position === 3) return 'bg-amber-100 text-amber-700';
-    return 'bg-slate-50 text-slate-600';
+    return 'bg-gray-50 text-brTextMuted';
+  };
+
+  const getRankRowBg = (position: number) => {
+    if (position === 1) return 'bg-brYellow/10';
+    if (position === 2) return 'bg-gray-50';
+    if (position === 3) return 'bg-amber-50/50';
+    return 'hover:bg-brGreen100/30';
   };
 
   return (
     <div className="max-w-5xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-slate-900 mb-2">Ranking</h1>
-        <p className="text-slate-600">Classificação geral por pontuação</p>
+        <h1 className="text-brTextMain text-2xl font-bold mb-2">Ranking</h1>
+        <p className="text-brTextMuted">Classificação geral por pontuação</p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200">
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder">
         {/* Search */}
-        <div className="p-4 border-b border-slate-200">
+        <div className="p-4 border-b border-brBorder">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brTextMuted w-5 h-5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar pessoa no ranking..."
-              className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full pl-10 pr-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
             />
           </div>
         </div>
@@ -94,17 +101,17 @@ export default function RankingPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="text-left px-6 py-3 text-slate-700 w-20">Pos.</th>
-                <th className="text-left px-6 py-3 text-slate-700">Nome</th>
-                <th className="text-center px-6 py-3 text-slate-700">Atividades</th>
-                <th className="text-right px-6 py-3 text-slate-700">Pontos</th>
+              <tr className="border-b border-brBorder bg-brBlueLight">
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold w-20">Pos.</th>
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Nome</th>
+                <th className="text-center px-6 py-3 text-brTextMain font-semibold">Atividades</th>
+                <th className="text-right px-6 py-3 text-brTextMain font-semibold">Pontos</th>
               </tr>
             </thead>
             <tbody>
               {filteredRanking.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-slate-500">
+                  <td colSpan={4} className="px-6 py-8 text-center text-brTextMuted">
                     {search ? 'Nenhuma pessoa encontrada' : 'Nenhum dado disponível'}
                   </td>
                 </tr>
@@ -115,28 +122,26 @@ export default function RankingPage() {
                   return (
                     <tr
                       key={person.id}
-                      className={`border-b border-slate-100 ${
-                        position <= 3 ? 'bg-slate-50' : 'hover:bg-slate-50'
-                      }`}
+                      className={`border-b border-brBorder/50 ${getRankRowBg(position)} transition-colors`}
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           {getRankIcon(position)}
                           <span
-                            className={`px-3 py-1 rounded-full ${getRankBadge(position)}`}
+                            className={`px-3 py-1 rounded-full font-bold text-sm ${getRankBadge(position)}`}
                           >
                             {position}º
                           </span>
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="text-slate-900">{person.name}</span>
+                        <span className="text-brTextMain font-medium">{person.name}</span>
                       </td>
                       <td className="px-6 py-4 text-center">
-                        <span className="text-slate-600">{person.recordCount}</span>
+                        <span className="text-brTextMuted">{person.recordCount}</span>
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <span className="text-slate-900">{person.totalPoints}</span>
+                        <span className="text-brGreen font-bold text-lg">{person.totalPoints}</span>
                       </td>
                     </tr>
                   );
@@ -147,7 +152,7 @@ export default function RankingPage() {
         </div>
 
         {filteredRanking.length > 0 && (
-          <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 text-slate-600">
+          <div className="px-6 py-3 border-t border-brBorder bg-brBlueLight/50 text-brTextMuted">
             Total: {filteredRanking.length} {filteredRanking.length === 1 ? 'pessoa' : 'pessoas'}
           </div>
         )}

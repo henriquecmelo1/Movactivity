@@ -80,21 +80,21 @@ export default function RecordsPage() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-slate-900 mb-2">Registros de Atividades</h1>
-        <p className="text-slate-600">Histórico completo de todas as atividades registradas</p>
+        <h1 className="text-brTextMain text-2xl font-bold mb-2">Registros de Atividades</h1>
+        <p className="text-brTextMuted">Histórico completo de todas as atividades registradas</p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200">
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder">
         {/* Search */}
-        <div className="p-4 border-b border-slate-200">
+        <div className="p-4 border-b border-brBorder">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brTextMuted w-5 h-5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por pessoa ou atividade..."
-              className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full pl-10 pr-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
             />
           </div>
         </div>
@@ -103,39 +103,39 @@ export default function RecordsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="text-left px-6 py-3 text-slate-700">Data/Hora</th>
-                <th className="text-left px-6 py-3 text-slate-700">Pessoa</th>
-                <th className="text-left px-6 py-3 text-slate-700">Atividade</th>
-                <th className="text-right px-6 py-3 text-slate-700">Pontos</th>
-                <th className="text-right px-6 py-3 text-slate-700">Ações</th>
+              <tr className="border-b border-brBorder bg-brGreen100">
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Data/Hora</th>
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Pessoa</th>
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Atividade</th>
+                <th className="text-right px-6 py-3 text-brTextMain font-semibold">Pontos</th>
+                <th className="text-right px-6 py-3 text-brTextMain font-semibold">Ações</th>
               </tr>
             </thead>
             <tbody>
               {filteredRecords.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-slate-500">
+                  <td colSpan={5} className="px-6 py-8 text-center text-brTextMuted">
                     {search ? 'Nenhum registro encontrado' : 'Nenhuma atividade registrada ainda'}
                   </td>
                 </tr>
               ) : (
                 filteredRecords.map(record => (
-                  <tr key={record.id} className="border-b border-slate-100 hover:bg-slate-50">
+                  <tr key={record.id} className="border-b border-brBorder/50 hover:bg-brGreen100/30 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-2 text-slate-700">
-                        <Calendar className="w-4 h-4 text-slate-400" />
+                      <div className="flex items-center gap-2 text-brTextMuted">
+                        <Calendar className="w-4 h-4" />
                         {formatDateTime(record.created_at)}
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-slate-900">{record.personName}</span>
+                      <span className="text-brTextMain">{record.personName}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-slate-900">{record.activityName}</span>
+                      <span className="text-brTextMain">{record.activityName}</span>
                     </td>
                     <td className="px-6 py-4 text-right">
                       <span className=
-                      {`inline-block px-3 py-1 rounded-full ${record.points > 0? 'bg-green-100 text-green-700': record.points < 0? 'bg-red-50 text-red-700': 'bg-slate-100 text-slate-700'}`}>
+                      {`inline-block px-3 py-1 rounded-full font-semibold ${record.points > 0? 'bg-brGreen100 text-brGreen': record.points < 0? 'bg-red-50 text-red-700': 'bg-gray-100 text-brTextMuted'}`}>
                         {record.points > 0 ? `+${record.points} pts` : `${record.points} pts`}
                       </span>
                     </td>
@@ -158,7 +158,7 @@ export default function RecordsPage() {
         </div>
 
         {filteredRecords.length > 0 && (
-          <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 text-slate-600">
+          <div className="px-6 py-3 border-t border-brBorder bg-brGreen100/50 text-brTextMuted">
             Total: {filteredRecords.length} {filteredRecords.length === 1 ? 'registro' : 'registros'}
           </div>
         )}

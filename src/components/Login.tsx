@@ -46,21 +46,29 @@ export default function Login({ onLogin }: LoginProps) {
 
 
 return (
-  <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-4">
-    <div className="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
-      <div className="flex items-center justify-center mb-8">
-        <div className="bg-slate-900 p-3 rounded-full">
+  <div className="min-h-screen bg-gradient-to-br from-brBgMain to-brGreen100 flex items-center justify-center p-4">
+    <div className="bg-brBgCard rounded-2xl shadow-xl p-8 w-full max-w-md border border-brBorder">
+      {/* Logo area with Brazil colors */}
+      <div className="flex items-center justify-center mb-6">
+        <div className="bg-brBlue p-4 rounded-full shadow-lg">
           <LogIn className="w-8 h-8 text-white" />
         </div>
       </div>
 
-      <h1 className="text-center text-slate-900 mb-2">Sistema de Gerenciamento</h1>
-      <p className="text-center text-slate-600 mb-8">Faça login para continuar</p>
+      {/* Accent stripe */}
+      <div className="flex gap-1 justify-center mb-6">
+        <div className="w-8 h-1 bg-brGreen rounded-full" />
+        <div className="w-8 h-1 bg-brYellow rounded-full" />
+        <div className="w-8 h-1 bg-brBlue rounded-full" />
+      </div>
+
+      <h1 className="text-center text-brTextMain text-xl font-bold mb-2">Mov Activity</h1>
+      <p className="text-center text-brTextMuted mb-8">Faça login para continuar</p>
 
       <form onSubmit={handleSignIn} className="space-y-6">
 
         <div>
-          <label htmlFor="email" className="block text-slate-700 mb-2">
+          <label htmlFor="email" className="block text-brTextMain font-medium mb-2">
             Email
           </label>
           <input
@@ -68,14 +76,14 @@ return (
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+            className="w-full px-4 py-3 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
             placeholder="seu@email.com"
             required
           />
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-slate-700 mb-2">
+          <label htmlFor="password" className="block text-brTextMain font-medium mb-2">
             Senha
           </label>
           <input
@@ -83,7 +91,7 @@ return (
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+            className="w-full px-4 py-3 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
             placeholder="••••••••"
             required
             minLength={6}
@@ -99,14 +107,14 @@ return (
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-slate-900 text-white py-3 rounded-lg hover:bg-slate-800 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed"
+          className="w-full bg-brGreen text-white py-3 rounded-lg hover:bg-brGreenDark transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-md"
         >
           {loading ? 'Processando...' :  'Entrar'}
         </button>
       </form>
 
       <div className="w-full mt-4 text-center">
-        <Link to="/signup" className="text-slate-600 hover:text-slate-900">Não tem conta? Cadastre-se</Link>
+        <Link to="/signup" className="text-brTextMuted hover:text-brGreen transition-colors">Não tem conta? Cadastre-se</Link>
       </div>
     </div>
   </div>

@@ -38,26 +38,27 @@ export default function Dashboard() {
       label: 'Pessoas Cadastradas',
       value: peopleCount,
       icon: Users,
-      color: 'bg-blue-500',
+      color: 'bg-brBlue',
     },
     {
       label: 'Atividades Cadastradas',
       value: activitiesCount,
       icon: ListChecks,
-      color: 'bg-green-500',
+      color: 'bg-brGreen',
     },
     {
       label: 'Registros Realizados',
       value: recordsCount,
       icon: Activity,
-      color: 'bg-purple-500',
+      color: 'bg-brYellow',
+      textColor: 'text-brBlue',
     },
   ];
 
   const quickActions = [
-    { label: 'Cadastrar Pessoa', page: 'people', icon: Users, color: 'bg-blue-600 hover:bg-blue-700' },
-    { label: 'Cadastrar Atividade', page: 'activities', icon: ListChecks, color: 'bg-green-600 hover:bg-green-700' },
-    { label: 'Registrar Atividade', page: 'register', icon: PlusCircle, color: 'bg-purple-600 hover:bg-purple-700' },
+    { label: 'Cadastrar Pessoa', page: 'people', icon: Users, color: 'bg-brBlue hover:bg-brBlueDark' },
+    { label: 'Cadastrar Atividade', page: 'activities', icon: ListChecks, color: 'bg-brGreen hover:bg-brGreenDark' },
+    { label: 'Registrar Atividade', page: 'register', icon: PlusCircle, color: 'bg-brBlue hover:bg-brBlueDark' },
   ];
 
   const pageToPath = (pg: string) => {
@@ -71,13 +72,11 @@ export default function Dashboard() {
     }
   };
 
-
-
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-slate-900 mb-2">Dashboard</h1>
-        <p className="text-slate-600">Visão geral do sistema</p>
+        <h1 className="text-brTextMain text-2xl font-bold mb-2">Dashboard</h1>
+        <p className="text-brTextMuted">Visão geral do sistema</p>
       </div>
 
       {/* Stats Grid */}
@@ -85,14 +84,14 @@ export default function Dashboard() {
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+            <div key={stat.label} className="bg-brBgCard rounded-xl shadow-sm border border-brBorder p-6 hover:shadow-md transition-shadow">
               <div className="flex items-center gap-4">
                 <div className={`${stat.color} p-3 rounded-lg`}>
-                  <Icon className="w-6 h-6 text-white" />
+                  <Icon className={`w-6 h-6 ${(stat as any).textColor || 'text-white'}`} />
                 </div>
                 <div>
-                  <p className="text-slate-600">{stat.label}</p>
-                  <p className="text-slate-900 mt-1">{stat.value}</p>
+                  <p className="text-brTextMuted text-sm">{stat.label}</p>
+                  <p className="text-brTextMain text-2xl font-bold mt-1">{stat.value}</p>
                 </div>
               </div>
             </div>
@@ -101,8 +100,8 @@ export default function Dashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
-        <h2 className="text-slate-900 mb-6">Ações Rápidas</h2>
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder p-6">
+        <h2 className="text-brTextMain text-lg font-bold mb-6">Ações Rápidas</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {quickActions.map((action) => {
             const Icon = action.icon;
@@ -111,7 +110,7 @@ export default function Dashboard() {
               <Link
                 key={action.page}
                 to={path}
-                className={`${action.color} text-white p-6 rounded-lg transition-colors flex items-center gap-3 justify-center`}
+                className={`${action.color} text-white p-6 rounded-xl transition-colors flex items-center gap-3 justify-center font-semibold shadow-sm hover:shadow-md`}
               >
                 <Icon className="w-5 h-5" />
                 <span>{action.label}</span>

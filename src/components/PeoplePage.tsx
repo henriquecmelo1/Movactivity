@@ -82,12 +82,12 @@ export default function PeoplePage() {
   return (
     <div className="max-w-5xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-slate-900 mb-2">Cadastro de Pessoas</h1>
-        <p className="text-slate-600">Gerencie as pessoas do sistema</p>
+        <h1 className="text-brTextMain text-2xl font-bold mb-2">Cadastro de Pessoas</h1>
+        <p className="text-brTextMuted">Gerencie as pessoas do sistema</p>
       </div>
 
       {/* Form */}
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder p-6 mb-6">
         <form onSubmit={handleSubmit} className="flex gap-4">
           <div className="flex-1">
             <input
@@ -95,13 +95,13 @@ export default function PeoplePage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nome da pessoa"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
               required
             />
           </div>
           <button
             type="submit"
-            className="bg-slate-900 text-white px-6 py-2 rounded-lg hover:bg-slate-800 transition-colors flex items-center gap-2"
+            className="bg-brGreen text-white px-6 py-2 rounded-lg hover:bg-brGreenDark transition-colors flex items-center gap-2 font-semibold"
           >
             <UserPlus className="w-5 h-5" />
             Adicionar
@@ -110,16 +110,16 @@ export default function PeoplePage() {
       </div>
 
       {/* Search and List */}
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200">
-        <div className="p-4 border-b border-slate-200">
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder">
+        <div className="p-4 border-b border-brBorder">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brTextMuted w-5 h-5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar pessoa..."
-              className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full pl-10 pr-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
             />
           </div>
         </div>
@@ -127,32 +127,32 @@ export default function PeoplePage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="text-left px-6 py-3 text-slate-700">Nome</th>
-                <th className="text-right px-6 py-3 text-slate-700">Ações</th>
+              <tr className="border-b border-brBorder bg-brGreen100">
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Nome</th>
+                <th className="text-right px-6 py-3 text-brTextMain font-semibold">Ações</th>
               </tr>
             </thead>
             <tbody>
               {filteredPeople.length === 0 ? (
                 <tr>
-                  <td colSpan={2} className="px-6 py-8 text-center text-slate-500">
+                  <td colSpan={2} className="px-6 py-8 text-center text-brTextMuted">
                     {search ? 'Nenhuma pessoa encontrada' : 'Nenhuma pessoa cadastrada'}
                   </td>
                 </tr>
               ) : (
                 filteredPeople.map((person) => (
-                  <tr key={person.id} className="border-b border-slate-100 hover:bg-slate-50">
+                  <tr key={person.id} className="border-b border-brBorder/50 hover:bg-brGreen100/50 transition-colors">
                     <td className="px-6 py-4">
                       {editingId === person.id ? (
                         <input
                           type="text"
                           value={editingName}
                           onChange={(e) => setEditingName(e.target.value)}
-                          className="px-3 py-1 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-slate-900"
+                          className="px-3 py-1 border border-brBorder rounded focus:outline-none focus:ring-2 focus:ring-brGreen"
                           autoFocus
                         />
                       ) : (
-                        <span className="text-slate-900">{person.name}</span>
+                        <span className="text-brTextMain">{person.name}</span>
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -161,13 +161,13 @@ export default function PeoplePage() {
                           <>
                             <button
                               onClick={() => handleSaveEdit(person.id)}
-                              className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+                              className="px-3 py-1 bg-brGreen text-white rounded hover:bg-brGreenDark transition-colors"
                             >
                               Salvar
                             </button>
                             <button
                               onClick={handleCancelEdit}
-                              className="px-3 py-1 bg-slate-300 text-slate-700 rounded hover:bg-slate-400 transition-colors"
+                              className="px-3 py-1 bg-gray-200 text-brTextMain rounded hover:bg-gray-300 transition-colors"
                             >
                               Cancelar
                             </button>
@@ -176,7 +176,7 @@ export default function PeoplePage() {
                           <>
                             <button
                               onClick={() => handleEdit(person.id, person.name)}
-                              className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              className="p-2 text-brBlue hover:bg-brBlueLight rounded transition-colors"
                               title="Editar"
                             >
                               <Edit2 className="w-4 h-4" />
@@ -200,7 +200,7 @@ export default function PeoplePage() {
         </div>
 
         {filteredPeople.length > 0 && (
-          <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 text-slate-600">
+          <div className="px-6 py-3 border-t border-brBorder bg-brGreen100/50 text-brTextMuted">
             Total: {filteredPeople.length} {filteredPeople.length === 1 ? 'pessoa' : 'pessoas'}
           </div>
         )}

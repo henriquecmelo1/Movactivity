@@ -22,13 +22,17 @@ export default function Layout({ children, onLogout }: LayoutProps) {
   const handleNavigate = () => setSidebarOpen(false);
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Mobile Menu Button */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 bg-white border-b border-slate-200 px-4 py-3 z-40 flex items-center justify-between">
-        <span className="text-slate-900">Sistema de Gerenciamento</span>
+    <div className="min-h-screen bg-brBgMain">
+      {/* Mobile Top Bar */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 bg-brBlue border-b border-brBlueDark px-4 py-3 z-40 flex items-center justify-between shadow-md">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-6 bg-brYellow rounded-full" />
+          <div className="w-2 h-6 bg-brGreen rounded-full" />
+          <span className="text-white font-semibold ml-1">Mov Activity</span>
+        </div>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="p-2 hover:bg-slate-100 rounded-lg"
+          className="p-2 hover:bg-brBlueDark rounded-lg text-white transition-colors"
         >
           {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -36,17 +40,27 @@ export default function Layout({ children, onLogout }: LayoutProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-50 transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-          } lg:translate-x-0`}
+        className={`fixed top-0 left-0 h-full w-64 bg-brBlue z-50 transition-transform duration-300 flex flex-col shadow-xl ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        } lg:translate-x-0`}
       >
-        <NavLink to="/" onClick={handleNavigate} className="block p-6 border-b border-slate-200">
+        {/* Logo / Brand */}
+        <NavLink to="/" onClick={handleNavigate} className="block p-6 border-b border-brBlueDark hover:bg-brBlueDark transition-colors">
           <div className="flex items-center gap-3">
-            <img src="/mov.jpg" alt="Mov Activity Logo" style={{ width: '40px', height: 'auto' }} />
-            <h2 className="text-slate-900">Mov Activity</h2>
+            <img src="/mov.jpg" alt="Mov Activity Logo" style={{ width: '40px', height: 'auto', borderRadius: '8px' }} />
+            <div>
+              <h2 className="text-white font-bold text-lg leading-tight">Mov Activity</h2>
+              <div className="flex gap-1 mt-1">
+                <div className="w-3 h-1 bg-brGreen rounded-full" />
+                <div className="w-3 h-1 bg-brYellow rounded-full" />
+                <div className="w-3 h-1 bg-brGreen rounded-full" />
+              </div>
+            </div>
           </div>
         </NavLink>
 
-        <nav className="p-4">
+        {/* Nav */}
+        <nav className="p-4 flex-1 overflow-y-auto">
           <ul className="space-y-1">
             {menuItems.map((item) => {
               const Icon = item.icon as any;
@@ -54,14 +68,18 @@ export default function Layout({ children, onLogout }: LayoutProps) {
                 <li key={item.id}>
                   <NavLink
                     to={item.path}
+                    end={item.path === '/'}
                     onClick={handleNavigate}
                     className={({ isActive }) =>
-                      `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-100'
+                      `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
+                        isActive
+                          ? 'bg-brGreen text-white shadow-md'
+                          : 'text-blue-100 hover:bg-brBlueDark hover:text-white'
                       }`
                     }
                   >
-                    <Icon className="w-5 h-5" />
-                    <span>{item.label}</span>
+                    <Icon className="w-5 h-5 shrink-0" />
+                    <span className="text-sm font-medium">{item.label}</span>
                   </NavLink>
                 </li>
               );
@@ -69,13 +87,19 @@ export default function Layout({ children, onLogout }: LayoutProps) {
           </ul>
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-200">
+        {/* Bottom accent bar + logout */}
+        <div className="p-4 border-t border-brBlueDark">
+          <div className="flex gap-1 mb-3">
+            <div className="flex-1 h-1 bg-brGreen rounded-full" />
+            <div className="flex-1 h-1 bg-brYellow rounded-full" />
+            <div className="flex-1 h-1 bg-brGreen rounded-full" />
+          </div>
           <button
             onClick={onLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-3 text-red-300 hover:bg-red-900/30 hover:text-red-200 rounded-lg transition-colors"
           >
             <LogOut className="w-5 h-5" />
-            <span>Sair</span>
+            <span className="text-sm font-medium">Sair</span>
           </button>
         </div>
       </aside>
@@ -83,13 +107,13 @@ export default function Layout({ children, onLogout }: LayoutProps) {
       {/* Overlay for mobile */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Main Content */}
-      <main className="lg:ml-64 pt-16 lg:pt-0">
+      <main className="lg:ml-64 pt-16 lg:pt-0 min-h-screen">
         <div className="p-6 lg:p-8">
           {children}
         </div>

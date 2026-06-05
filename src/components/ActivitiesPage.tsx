@@ -86,12 +86,12 @@ export default function ActivitiesPage() {
   return (
     <div className="max-w-5xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-slate-900 mb-2">Cadastro de Atividades</h1>
-        <p className="text-slate-600">Gerencie as atividades e suas pontuações</p>
+        <h1 className="text-brTextMain text-2xl font-bold mb-2">Cadastro de Atividades</h1>
+        <p className="text-brTextMuted">Gerencie as atividades e suas pontuações</p>
       </div>
 
       {/* Form */}
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6 mb-6">
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder p-6 mb-6">
         <form onSubmit={handleSubmit} className="flex gap-4 flex-col sm:flex-row">
           <div className="flex-1">
             <input
@@ -99,7 +99,7 @@ export default function ActivitiesPage() {
               value={activity}
               onChange={(e) => setActivity(e.target.value)}
               placeholder="Nome da atividade"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
               required
             />
           </div>
@@ -109,13 +109,13 @@ export default function ActivitiesPage() {
               value={points}
               onChange={(e) => setPoints(e.target.value)}
               placeholder="Pontos"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
               required
             />
           </div>
           <button
             type="submit"
-            className="bg-slate-900 text-white px-6 py-2 rounded-lg hover:bg-slate-800 transition-colors flex items-center gap-2 justify-center"
+            className="bg-brBlue text-white px-6 py-2 rounded-lg hover:bg-brBlueDark transition-colors flex items-center gap-2 justify-center font-semibold"
           >
             <Plus className="w-5 h-5" />
             Adicionar
@@ -124,16 +124,16 @@ export default function ActivitiesPage() {
       </div>
 
       {/* Search and List */}
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200">
-        <div className="p-4 border-b border-slate-200">
+      <div className="bg-brBgCard rounded-xl shadow-sm border border-brBorder">
+        <div className="p-4 border-b border-brBorder">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brTextMuted w-5 h-5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar atividade..."
-              className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full pl-10 pr-4 py-2 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
             />
           </div>
         </div>
@@ -141,33 +141,33 @@ export default function ActivitiesPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="text-left px-6 py-3 text-slate-700">Atividade</th>
-                <th className="text-left px-6 py-3 text-slate-700">Pontos</th>
-                <th className="text-right px-6 py-3 text-slate-700">Ações</th>
+              <tr className="border-b border-brBorder bg-brBlueLight">
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Atividade</th>
+                <th className="text-left px-6 py-3 text-brTextMain font-semibold">Pontos</th>
+                <th className="text-right px-6 py-3 text-brTextMain font-semibold">Ações</th>
               </tr>
             </thead>
             <tbody>
               {filteredActivities.length === 0 ? (
                 <tr>
-                  <td colSpan={3} className="px-6 py-8 text-center text-slate-500">
+                  <td colSpan={3} className="px-6 py-8 text-center text-brTextMuted">
                     {search ? 'Nenhuma atividade encontrada' : 'Nenhuma atividade cadastrada'}
                   </td>
                 </tr>
               ) : (
                 filteredActivities.map((activity) => (
-                  <tr key={activity.id} className="border-b border-slate-100 hover:bg-slate-50">
+                  <tr key={activity.id} className="border-b border-brBorder/50 hover:bg-brBlueLight/50 transition-colors">
                     <td className="px-6 py-4">
                       {editingId === activity.id ? (
                         <input
                           type="text"
                           value={editingActivity}
                           onChange={(e) => setEditingActivity(e.target.value)}
-                          className="px-3 py-1 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-slate-900"
+                          className="px-3 py-1 border border-brBorder rounded focus:outline-none focus:ring-2 focus:ring-brGreen"
                           autoFocus
                         />
                       ) : (
-                        <span className="text-slate-900">{activity.activity}</span>
+                        <span className="text-brTextMain">{activity.activity}</span>
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -176,10 +176,10 @@ export default function ActivitiesPage() {
                           type="number"
                           value={editingPoints}
                           onChange={(e) => setEditingPoints(e.target.value)}
-                          className="w-24 px-3 py-1 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-slate-900"
+                          className="w-24 px-3 py-1 border border-brBorder rounded focus:outline-none focus:ring-2 focus:ring-brGreen"
                         />
                       ) : (
-                        <span className="text-slate-900">{activity.points}</span>
+                        <span className="inline-block px-3 py-1 bg-brYellow/20 text-brTextMain rounded-full font-semibold">{activity.points} pts</span>
                       )}
                     </td>
                     <td className="px-6 py-4">
@@ -188,13 +188,13 @@ export default function ActivitiesPage() {
                           <>
                             <button
                               onClick={() => handleSaveEdit(activity.id)}
-                              className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+                              className="px-3 py-1 bg-brGreen text-white rounded hover:bg-brGreenDark transition-colors"
                             >
                               Salvar
                             </button>
                             <button
                               onClick={handleCancelEdit}
-                              className="px-3 py-1 bg-slate-300 text-slate-700 rounded hover:bg-slate-400 transition-colors"
+                              className="px-3 py-1 bg-gray-200 text-brTextMain rounded hover:bg-gray-300 transition-colors"
                             >
                               Cancelar
                             </button>
@@ -203,7 +203,7 @@ export default function ActivitiesPage() {
                           <>
                             <button
                               onClick={() => handleEdit(activity.id, activity.activity, activity.points)}
-                              className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              className="p-2 text-brBlue hover:bg-brBlueLight rounded transition-colors"
                               title="Editar"
                             >
                               <Edit2 className="w-4 h-4" />
@@ -227,7 +227,7 @@ export default function ActivitiesPage() {
         </div>
 
         {filteredActivities.length > 0 && (
-          <div className="px-6 py-3 border-t border-slate-200 bg-slate-50 text-slate-600">
+          <div className="px-6 py-3 border-t border-brBorder bg-brBlueLight/50 text-brTextMuted">
             Total: {filteredActivities.length} {filteredActivities.length === 1 ? 'atividade' : 'atividades'}
           </div>
         )}

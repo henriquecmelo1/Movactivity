@@ -54,52 +54,59 @@ export default function Signup({ onLogin }: SignupProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
-        <div className="flex items-center justify-center mb-8">
-          <div className="bg-slate-900 p-3 rounded-full">
+    <div className="min-h-screen bg-gradient-to-br from-brBgMain to-brGreen100 flex items-center justify-center p-4">
+      <div className="bg-brBgCard rounded-2xl shadow-xl p-8 w-full max-w-md border border-brBorder">
+        <div className="flex items-center justify-center mb-6">
+          <div className="bg-brGreen p-4 rounded-full shadow-lg">
             <UserPlus className="w-8 h-8 text-white" />
           </div>
         </div>
 
-        <h1 className="text-center text-slate-900 mb-2">Crie sua conta</h1>
-        <p className="text-center text-slate-600 mb-8">Preencha os dados para criar sua conta</p>
+        {/* Accent stripe */}
+        <div className="flex gap-1 justify-center mb-6">
+          <div className="w-8 h-1 bg-brGreen rounded-full" />
+          <div className="w-8 h-1 bg-brYellow rounded-full" />
+          <div className="w-8 h-1 bg-brBlue rounded-full" />
+        </div>
+
+        <h1 className="text-center text-brTextMain text-xl font-bold mb-2">Crie sua conta</h1>
+        <p className="text-center text-brTextMuted mb-8">Preencha os dados para criar sua conta</p>
 
         <form onSubmit={handleSignUp} className="space-y-6">
           <div>
-            <label htmlFor="name" className="block text-slate-700 mb-2">Nome</label>
+            <label htmlFor="name" className="block text-brTextMain font-medium mb-2">Nome</label>
             <input
               id="name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-4 py-3 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
               placeholder="Seu nome"
               required
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-slate-700 mb-2">Email</label>
+            <label htmlFor="email" className="block text-brTextMain font-medium mb-2">Email</label>
             <input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-4 py-3 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
               placeholder="seu@email.com"
               required
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-slate-700 mb-2">Senha</label>
+            <label htmlFor="password" className="block text-brTextMain font-medium mb-2">Senha</label>
             <input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+              className="w-full px-4 py-3 border border-brBorder rounded-lg focus:outline-none focus:ring-2 focus:ring-brGreen bg-white text-brTextMain"
               placeholder="••••••••"
               required
               minLength={6}
@@ -115,14 +122,14 @@ export default function Signup({ onLogin }: SignupProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-slate-900 text-white py-3 rounded-lg hover:bg-slate-800 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed"
+            className="w-full bg-brBlue text-white py-3 rounded-lg hover:bg-brBlueDark transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-md"
           >
             {loading ? 'Processando...' : 'Criar Conta'}
           </button>
         </form>
 
         <div className="w-full mt-4 text-center">
-          <Link to="/login" className="text-slate-600 hover:text-slate-900">Já tem uma conta? Faça login</Link>
+          <Link to="/login" className="text-brTextMuted hover:text-brGreen transition-colors">Já tem uma conta? Faça login</Link>
         </div>
       </div>
     </div>
