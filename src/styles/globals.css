@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
-/* Brazil Theme Colors — plain @theme generates utility classes like bg-brGreen, text-brBlue etc. */
+/* Brazil Theme Colors — purple core with contrast */
 @theme {
-  --color-brGreen: #009B3A;
-  --color-brGreenDark: #007A2E;
-  --color-brGreen100: #F0FDF4;
-  --color-brGreen200: #DCFCE7;
-  --color-brYellow: #FEDF00;
-  --color-brYellowDark: #E5C800;
-  --color-brBlue: #002776;
-  --color-brBlueDark: #001A5C;
-  --color-brBlueLight: #E8EEF9;
+  --color-brGreen: #7F00FF;
+  --color-brGreenDark: #6500CC;
+  --color-brGreen100: #F4EBFF;
+  --color-brGreen200: #E8D4FF;
+  --color-brYellow: #FFB703;
+  --color-brYellowDark: #E39C00;
+  --color-brBlue: #4B1D95;
+  --color-brBlueDark: #32106A;
+  --color-brBlueLight: #EFE7FF;
   --color-brTextMain: #2D3748;
   --color-brTextMuted: #718096;
   --color-brBgMain: #F4F8F4;
@@ -35,9 +35,9 @@
 
 /* Root variables for inline style usage */
 :root {
-  --br-green: #009B3A;
-  --br-yellow: #FEDF00;
-  --br-blue: #002776;
+  --br-green: #7F00FF;
+  --br-yellow: #FFB703;
+  --br-blue: #4B1D95;
   --br-text-main: #2D3748;
   --br-text-muted: #718096;
   --br-bg-main: #F4F8F4;
