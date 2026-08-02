@@ -74,7 +74,7 @@ export default function Layout({ children, onLogout }: LayoutProps) {
                       `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                         isActive
                           ? 'bg-brGreen text-white shadow-md'
-                          : 'text-blue-100 hover:bg-brBlueDark hover:text-white'
+                          : 'text-brBlueLight hover:bg-brBlueDark hover:text-white'
                       }`
                     }
                   >
@@ -96,7 +96,7 @@ export default function Layout({ children, onLogout }: LayoutProps) {
           </div>
           <button
             onClick={onLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 text-red-300 hover:bg-red-900/30 hover:text-red-200 rounded-lg transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-3 text-brDangerText hover:bg-brDangerHoverDark hover:text-brDangerText rounded-lg transition-colors"
           >
             <LogOut className="w-5 h-5" />
             <span className="text-sm font-medium">Sair</span>

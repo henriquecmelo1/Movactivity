@@ -16,6 +16,21 @@
   --color-brBgMain: #F4F8F4;
   --color-brBgCard: #FFFFFF;
   --color-brBorder: #E2E8F0;
+  --color-brLoadingBg: #F8FAFC;
+  --color-brLoadingText: #475569;
+  --color-brNeutralBg: #F3F4F6;
+  --color-brNeutralText: #4B5563;
+  --color-brNeutralBorder: #D1D5DB;
+  --color-brNeutralHover: #E5E7EB;
+  --color-brDangerBg: #FEF2F2;
+  --color-brDangerBorder: #FECACA;
+  --color-brDangerText: #DC2626;
+  --color-brDangerHover: #FEE2E2;
+  --color-brDangerHoverDark: rgba(127, 29, 29, 0.3);
+  --color-brRankingSilver: #9CA3AF;
+  --color-brRankingSilverBg: #F3F4F6;
+  --color-brRankingBronze: #D97706;
+  --color-brRankingBronzeBg: #FFFBEB;
 }
 
 /* Root variables for inline style usage */
@@ -28,11 +43,25 @@
   --br-bg-main: #F4F8F4;
   --br-bg-card: #FFFFFF;
   --br-border: #E2E8F0;
+  --br-loading-bg: #F8FAFC;
+  --br-loading-text: #475569;
+  --br-neutral-bg: #F3F4F6;
+  --br-neutral-text: #4B5563;
+  --br-neutral-border: #D1D5DB;
+  --br-danger-bg: #FEF2F2;
+  --br-danger-border: #FECACA;
+  --br-danger-text: #DC2626;
+  --br-danger-hover: #FEE2E2;
+  --br-danger-hover-dark: rgba(127, 29, 29, 0.3);
+  --br-ranking-silver: #9CA3AF;
+  --br-ranking-silver-bg: #F3F4F6;
+  --br-ranking-bronze: #D97706;
+  --br-ranking-bronze-bg: #FFFBEB;
 }
 
 body {
-  background-color: #F4F8F4;
-  color: #2D3748;
+  background-color: var(--br-bg-main);
+  color: var(--br-text-main);
   font-family: 'Inter', system-ui, sans-serif;
 }
 

@@ -56,22 +56,22 @@ export default function RankingPage() {
 
   const getRankIcon = (position: number) => {
     if (position === 1) return <Trophy className="w-6 h-6 text-brYellow" />;
-    if (position === 2) return <Medal className="w-6 h-6 text-gray-400" />;
-    if (position === 3) return <Award className="w-6 h-6 text-amber-600" />;
+    if (position === 2) return <Medal className="w-6 h-6 text-brRankingSilver" />;
+    if (position === 3) return <Award className="w-6 h-6 text-brRankingBronze" />;
     return null;
   };
 
   const getRankBadge = (position: number) => {
     if (position === 1) return 'bg-brYellow/20 text-brYellowDark';
-    if (position === 2) return 'bg-gray-100 text-gray-700';
-    if (position === 3) return 'bg-amber-100 text-amber-700';
-    return 'bg-gray-50 text-brTextMuted';
+    if (position === 2) return 'bg-brRankingSilverBg text-brTextMain';
+    if (position === 3) return 'bg-brRankingBronzeBg text-brRankingBronze';
+    return 'bg-brNeutralBg text-brTextMuted';
   };
 
   const getRankRowBg = (position: number) => {
     if (position === 1) return 'bg-brYellow/10';
-    if (position === 2) return 'bg-gray-50';
-    if (position === 3) return 'bg-amber-50/50';
+    if (position === 2) return 'bg-brRankingSilverBg';
+    if (position === 3) return 'bg-brRankingBronzeBg';
     return 'hover:bg-brGreen100/30';
   };
 

@@ -109,7 +109,7 @@ export default function RegisterActivityPage() {
                 <span className="text-brTextMain font-medium">{selectedPerson.name}</span>
                 <button
                   onClick={handleClearPerson}
-                  className="p-1 text-brTextMuted hover:text-red-600 transition-colors"
+                  className="p-1 text-brTextMuted hover:text-brDangerText transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -180,7 +180,7 @@ export default function RegisterActivityPage() {
                     className={`w-full py-3 rounded-lg transition-colors flex items-center justify-center gap-2 font-semibold ${
                       selectedActivity
                         ? 'bg-brGreen hover:bg-brGreenDark text-white shadow-md'
-                        : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                        : 'bg-brNeutralBg text-brNeutralText cursor-not-allowed'
                     }`}
                   >
                     <Plus className="w-5 h-5" />
@@ -231,7 +231,7 @@ export default function RegisterActivityPage() {
                       })}
                     </p>
                   </div>
-                  <div className={`font-bold ${record.points >= 0 ? 'text-brGreen' : 'text-red-600'}`}>
+                  <div className={`font-bold ${record.points >= 0 ? 'text-brGreen' : 'text-brDangerText'}`}>
                     {record.points >= 0 ? `+${record.points} pts` : `${record.points} pts`}
                   </div>
                 </div>

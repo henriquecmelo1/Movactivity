@@ -194,7 +194,7 @@ export default function ActivitiesPage() {
                             </button>
                             <button
                               onClick={handleCancelEdit}
-                              className="px-3 py-1 bg-gray-200 text-brTextMain rounded hover:bg-gray-300 transition-colors"
+                              className="px-3 py-1 bg-brNeutralBg text-brTextMain rounded hover:bg-brNeutralHover transition-colors"
                             >
                               Cancelar
                             </button>
@@ -210,7 +210,7 @@ export default function ActivitiesPage() {
                             </button>
                             <button
                               onClick={() => handleDelete(activity.id, activity.activity)}
-                              className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
+                              className="p-2 text-brDangerText hover:bg-brDangerBg rounded transition-colors"
                               title="Excluir"
                             >
                               <Trash2 className="w-4 h-4" />

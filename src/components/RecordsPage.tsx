@@ -135,7 +135,7 @@ export default function RecordsPage() {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <span className=
-                      {`inline-block px-3 py-1 rounded-full font-semibold ${record.points > 0? 'bg-brGreen100 text-brGreen': record.points < 0? 'bg-red-50 text-red-700': 'bg-gray-100 text-brTextMuted'}`}>
+                      {`inline-block px-3 py-1 rounded-full font-semibold ${record.points > 0? 'bg-brGreen100 text-brGreen': record.points < 0? 'bg-brDangerBg text-brDangerText': 'bg-brNeutralBg text-brTextMuted'}`}>
                         {record.points > 0 ? `+${record.points} pts` : `${record.points} pts`}
                       </span>
                     </td>
@@ -143,7 +143,7 @@ export default function RecordsPage() {
                       <div className="flex items-center justify-end">
                         <button
                           onClick={() => handleDelete(record.id, record.personName, record.activityName)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
+                          className="p-2 text-brDangerText hover:bg-brDangerBg rounded transition-colors"
                           title="Excluir registro"
                         >
                           <Trash2 className="w-4 h-4" />
